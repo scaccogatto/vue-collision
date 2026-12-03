@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Vue 3.5 or later is required.** `peerDependencies.vue` is now `^3.5.0` (was `^3.0.0`). The plugin uses `app.onUnmount()` and the typed directive modifiers, both added in Vue 3.5.
 - **Group events are edge-triggered.** `collide-<group>` / `non-collide-<group>` used to fire for every pair on every check (each mount, update, scroll and resize). Each pair now reports its initial state once, then only when its overlap state changes, as the README already described. Remove any manual de-duplication you added in handlers.
 
+### Maintenance
+
+- Tooling: the library is now type-checked with TypeScript 7 and linted with oxlint (ESLint and `vite-plugin-dts` are gone). Declarations are emitted by `tsc`, and `dist/index.d.cts` is derived from `dist/index.d.ts` by `scripts/emit-cts-types.mjs`. The demo type-check still runs vue-tsc on TypeScript 6. The published declarations declare the same API.
+
 ### Fixed
 
 - `install()` no longer touches `window`, so `createSSRApp().use(VueCollision)` works under Node. Trigger listeners are attached on the first client-side mount.

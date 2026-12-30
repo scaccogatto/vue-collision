@@ -83,7 +83,7 @@
     "vue-tsc": "^3.3.13"
   },
   "overrides": {
-    "minimatch": "^11.0.10",
+    "minimatch": "^11.0.31",
     "glob": "^14.0.6"
   }
 }
